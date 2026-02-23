@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROXANA X!TERS - PREMIUM EXTERNAL</title>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <style>
+        :root {
+            --neon-cyan: #00ffff;
+            --neon-glow: 0 0 15px rgba(0, 255, 255, 0.7), 0 0 30px rgba(0, 255, 255, 0.4);
+            --bg-dark: #020202;
+            --panel-bg: rgba(5, 5, 5, 0.85);
+            --glass-border: rgba(0, 255, 255, 0.2);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Orbitron', 'Segoe UI', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            overflow: hidden;
+            display: flex; justify-content: center; align-items: center; height: 100vh;
+        }
+
+        #particles-js {
+            position: absolute; width: 100%; height: 100%;
+            z-index: 1;
+            background: radial-gradient(circle at center, #0a0a0a 0%, #000 100%);
+        }
+
+        /* NOTIFICATION */
+        #notification-container { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+        .toast {
+            background: rgba(0, 0, 0, 0.9); color: white; padding: 15px 25px; margin-bottom: 10px;
+            border-left: 4px solid var(--neon-cyan); border-radius: 8px; box-shadow: var(--neon-glow);
+            display: flex; align-items: center; gap: 15px; transform: translateX(120%);
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); backdrop-filter: blur(15px);
+            min-width: 280px; border: 1px solid var(--glass-border);
+        }
+        .toast.show { transform: translateX(0); }
+
+        /* PANEL */
+        .main-panel {
+            position: relative; z-index: 10; width: 450px; background: var(--panel-bg);
+            padding: 40px; border-radius: 30px; border: 1px solid var(--glass-border);
+            box-shadow: 0 0 60px rgba(0, 0, 0, 1); backdrop-filter: blur(25px); text-align: center;
+        }
+
+        h2 { text-transform: uppercase; letter-spacing: 4px; color: var(--neon-cyan); text-shadow: var(--neon-glow); margin-bottom: 25px; }
+
+        .nav-tabs { display: flex; justify-content: center; gap: 20px; margin-bottom: 25px; }
+        .nav-tabs button {
+            background: rgba(255,255,255,0.05); border: none; color: #666;
+            padding: 12px 20px; cursor: pointer; border-radius: 10px; transition: 0.4s;
+        }
+        .nav-tabs button.active { color: var(--neon-cyan); background: rgba(0, 255, 255, 0.1); border: 1px solid var(--neon-cyan); }
+
+        .content-box { display: none; }
+        .content-box.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .input-wrapper { position: relative; margin-bottom: 15px; }
+        input[type="text"], input[type="password"] {
+            width: 100%; padding: 15px; box-sizing: border-box; background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #333; border-radius: 12px; color: white; outline: none;
+        }
+
+        /* CHECKBOX STYLE */
+        .remember-wrapper {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+            font-size: 0.8rem; color: #aaa; cursor: pointer; justify-content: flex-start;
+        }
+        .remember-wrapper input[type="checkbox"] {
+            width: 18px; height: 18px; cursor: pointer; accent-color: var(--neon-cyan);
+        }
+
+        .cheat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .cheat-btn {
+            background: rgba(20, 20, 20, 0.8); border: 1px solid #222; color: #aaa;
+            padding: 15px; border-radius: 12px; cursor: pointer; font-size: 0.75rem; transition: 0.3s;
+        }
+        .cheat-btn:hover { border-color: var(--neon-cyan); color: white; }
+
+        .primary-btn {
+            width: 100%; padding: 18px; background: var(--neon-cyan); color: black;
+            border: none; border-radius: 12px; font-weight: 900; cursor: pointer; box-shadow: var(--neon-glow);
+        }
+
+        .status-bar { margin-top: 25px; font-size: 0.7rem; color: #444; display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body onload="checkRemembered()">
+
+<div id="particles-js"></div>
+<div id="notification-container"></div>
+
+<div class="main-panel">
+    <div id="navigation" class="nav-tabs">
+        <button id="btn-login" class="active" onclick="switchTab('login')">LOGIN</button>
+        <button id="btn-register" onclick="switchTab('register')">REGISTER</button>
+    </div>
+
+    <div id="login-box" class="content-box active">
+        <h2>SYSTEM LOGIN</h2>
+        <div class="input-wrapper"><input type="text" id="l-user" placeholder="USERNAME"></div>
+        <div class="input-wrapper"><input type="password" id="l-pass" placeholder="PASSWORD"></div>
+        
+        <label class="remember-wrapper">
+            <input type="checkbox" id="l-remember"> Remember Username & Password
+        </label>
+
+        <button class="primary-btn" onclick="execute('LOGIN')">LOGIN SYSTEM</button>
+    </div>
+
+    <div id="register-box" class="content-box">
+        <h2>NEW IDENTITY</h2>
+        <div class="input-wrapper"><input type="text" id="r-user" placeholder="USERNAME"></div>
+        <div class="input-wrapper"><input type="password" id="r-pass" placeholder="PASSWORD"></div>
+        <div class="input-wrapper"><input type="text" id="r-key" placeholder="LICENSE KEY"></div>
+        
+        <label class="remember-wrapper">
+            <input type="checkbox" id="r-remember"> Save after registration
+        </label>
+
+        <button class="primary-btn" onclick="execute('REGISTER')">REGISTER</button>
+    </div>
+
+    <div id="cheat-box" class="content-box">
+        <h2>ROXANA EXTERNAL</h2>
+        <div class="cheat-grid">
+            <button class="cheat-btn" onclick="execute('AIM')">🎯 AIMBOT</button>
+            <button class="cheat-btn" onclick="execute('CHAMS')">🛡️ CHAMS</button>
+            <button class="cheat-btn" onclick="execute('SPEED')">⚡ SPEED</button>
+            <button class="cheat-btn" onclick="execute('PARTICLE')">✨ PARTICLE</button>
+            <button class="cheat-btn" onclick="execute('RELOAD')">🔄 RELOAD</button>
+            <button class="cheat-btn" onclick="execute('SWITCH')">🔫 SWITCH</button>
+            <button class="cheat-btn" onclick="execute('SCOPE')">🔭 SCOPE</button>
+            <button class="cheat-btn" onclick="execute('MUTE')">🔇 MUTE</button>
+        </div>
+        <button class="primary-btn" style="background: #ff3333; color: white;" onclick="logout()">LOGOUT & FORGET ME</button>
+    </div>
+
+    <div class="status-bar">
+        <span>Admin: ROXANA EXTERNAL</span>
+        <span id="server-status">Status: <span style="color:red">OFFLINE</span></span>
+    </div>
+</div>
+
+<script>
+    let PC_IP = "127.0.0.1";
+
+    // CEK APAKAH ADA DATA TERSIMPAN
+    function checkRemembered() {
+        const u = localStorage.getItem('saved_u');
+        const p = localStorage.getItem('saved_p');
+        if (u && p) {
+            document.getElementById('l-user').value = u;
+            document.getElementById('l-pass').value = p;
+            document.getElementById('l-remember').checked = true;
+            showNotify("Credentials loaded!", "💾");
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem('saved_u');
+        localStorage.removeItem('saved_p');
+        location.reload();
+    }
+
+    async function execute(cmd) {
+        const isLogin = document.getElementById('login-box').classList.contains('active');
+        const u = isLogin ? document.getElementById('l-user').value : document.getElementById('r-user').value;
+        const p = isLogin ? document.getElementById('l-pass').value : document.getElementById('r-pass').value;
+        const k = document.getElementById('r-key').value;
+        const rem = isLogin ? document.getElementById('l-remember').checked : document.getElementById('r-remember').checked;
+
+        showNotify(`Requesting ${cmd}...`, '🚀');
+
+        try {
+            const url = `http://${PC_IP}:8080/${cmd}?u=${encodeURIComponent(u)}&p=${encodeURIComponent(p)}&k=${encodeURIComponent(k)}`;
+            const res = await fetch(url);
+            const data = await res.text();
+
+            document.getElementById('server-status').innerHTML = `Status: <span style="color:cyan">${data}</span>`;
+
+            if (data === "SUCCESS" || data === "REG_SUCCESS") {
+                // SIMPAN HANYA JIKA CHECKBOX DICENTANG
+                if (rem) {
+                    localStorage.setItem('saved_u', u);
+                    localStorage.setItem('saved_p', p);
+                } else {
+                    localStorage.removeItem('saved_u');
+                    localStorage.removeItem('saved_p');
+                }
+
+                if (data === "SUCCESS") {
+                    document.getElementById('navigation').style.display = 'none';
+                    document.querySelectorAll('.content-box').forEach(b => b.classList.remove('active'));
+                    document.getElementById('cheat-box').classList.add('active');
+                }
+            }
+            showNotify(`Response: ${data}`, '✅');
+        } catch (e) {
+            showNotify("Server Offline!", "❌");
+        }
+    }
+
+    // Particle & Tab Switching
+    particlesJS("particles-js", {"particles":{"number":{"value":80},"color":{"value":"#00ffff"},"shape":{"type":"circle"},"opacity":{"value":0.5},"size":{"value":3},"line_linked":{"enable":true,"distance":150,"color":"#00ffff","opacity":0.4,"width":1},"move":{"enable":true,"speed":3}}});
+    function switchTab(t){
+        document.querySelectorAll('.content-box').forEach(b=>b.classList.remove('active'));
+        document.querySelectorAll('.nav-tabs button').forEach(b=>b.classList.remove('active'));
+        document.getElementById(t+'-box').classList.add('active');
+        document.getElementById('btn-'+t).classList.add('active');
+    }
+    function showNotify(m,i){
+        const c=document.getElementById('notification-container'),t=document.createElement('div');
+        t.className='toast'; t.innerHTML=`<span>${i}</span><span>${m}</span>`;
+        c.appendChild(t); setTimeout(()=>t.classList.add('show'),100);
+        setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),500)},3000);
+    }
+</script>
+</body>
+</html>
